@@ -1,0 +1,38 @@
+@startuml
+class LanguagePack {
+  +code: LanguageCode
+  +nativeName: string
+  +script: string
+  +uiStringsPublished: int
+  +checkoutRatePct: float
+}
+class TranslationString {
+  +key: string
+  +maxLength: int
+  +status: TranslationStatus
+  +translatedText: string
+}
+class FallbackResolver {
+  +resolve(key, lang): ResolvedText
+}
+class Product {
+  +id: string
+  +sku: string
+  +priceINR: float
+}
+class ProductLocalization {
+  +lang: LanguageCode
+  +title: string
+  +description: string
+  +mtStatus: string
+}
+class CheckoutOrder {
+  +orderId: string
+  +checkoutLang: LanguageCode
+  +totalINR: float
+}
+LanguagePack "1" *-- "1..*" TranslationString
+Product "1" *-- "8" ProductLocalization
+FallbackResolver ..> LanguagePack
+CheckoutOrder "1" o-- "1..*" Product
+@enduml

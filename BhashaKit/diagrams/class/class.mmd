@@ -1,0 +1,42 @@
+classDiagram
+  class LanguagePack {
+    +LanguageCode code
+    +string nativeName
+    +string script
+    +number uiStringsPublished
+    +number checkoutRatePct
+    +getCoveragePct() number
+  }
+  class TranslationString {
+    +string key
+    +number maxLength
+    +TranslationStatus status
+    +string translatedText
+    +approve() void
+    +reject(note) void
+    +publish() void
+  }
+  class FallbackResolver {
+    +resolve(key, lang) ResolvedText
+  }
+  class Product {
+    +string id
+    +string sku
+    +number priceINR
+  }
+  class ProductLocalization {
+    +LanguageCode lang
+    +string title
+    +string description
+    +string mtStatus
+  }
+  class CheckoutOrder {
+    +string orderId
+    +LanguageCode checkoutLang
+    +number totalINR
+    +confirmOrder() string
+  }
+  LanguagePack "1" *-- "1..*" TranslationString
+  Product "1" *-- "8" ProductLocalization
+  FallbackResolver ..> LanguagePack
+  CheckoutOrder "1" o-- "1..*" Product

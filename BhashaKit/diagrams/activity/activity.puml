@@ -1,0 +1,15 @@
+@startuml
+start
+:Extract 14,000 UI Strings & 20,000 Top SKUs;
+fork
+  :Translate UI Strings (1,500/day);
+fork again
+  :Run MT & Human Review (150/day);
+end fork
+:Automated Length & Layout Check;
+while (Approved?) is (No)
+  :Reject & Rework;
+endwhile (Yes)
+:Publish Language Pack;
+stop
+@enduml

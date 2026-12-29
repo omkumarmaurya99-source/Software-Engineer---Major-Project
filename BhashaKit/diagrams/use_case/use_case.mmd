@@ -1,0 +1,23 @@
+flowchart LR
+  Shopper(["Shopper"])
+  Translator(["Translator"])
+  Reviewer(["Localization Reviewer"])
+  Manager(["Release Manager"])
+  MTEngine(["MT Engine"])
+  subgraph BhashaKit["BhashaKit Platform"]
+    UC1(["UC-01: Switch 8 Languages"])
+    UC2(["UC-02: Browse & Search Catalog"])
+    UC3(["UC-03: Cart & Checkout"])
+    UC4(["UC-04: Translate 14k UI Strings"])
+    UC5(["UC-05: Post-Edit 20k MT Products"])
+    UC6(["UC-06: Review / Approve / Reject"])
+    UC7(["UC-07: Length & Layout Guard"])
+    UC8(["UC-08: Publish Language Pack"])
+    UC9(["UC-09: Monitor Checkout Parity"])
+    UC10(["UC-10: CPM & RMMM Governance"])
+  end
+  Shopper --> UC1 & UC2 & UC3
+  Translator --> UC4
+  MTEngine --> UC5
+  Reviewer --> UC5 & UC6
+  Manager --> UC8 & UC9 & UC10

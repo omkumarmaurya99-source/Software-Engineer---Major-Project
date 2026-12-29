@@ -1,0 +1,19 @@
+@startuml
+actor Shopper
+participant StorefrontUI
+participant FallbackResolver
+participant LanguagePackStore
+participant CheckoutService
+Shopper -> StorefrontUI : selectLanguage("ta")
+StorefrontUI -> LanguagePackStore : loadLanguageMeta("ta")
+LanguagePackStore --> StorefrontUI : Tamil Metadata
+StorefrontUI -> FallbackResolver : resolveKeys(uiKeys, "ta")
+alt Published in Target
+  FallbackResolver --> StorefrontUI : Tamil String
+else Not Published
+  FallbackResolver --> StorefrontUI : Hindi/English Fallback
+end
+Shopper -> StorefrontUI : Submit Checkout
+StorefrontUI -> CheckoutService : placeOrder(cart, "ta")
+CheckoutService --> Shopper : Localized Order Confirmation
+@enduml

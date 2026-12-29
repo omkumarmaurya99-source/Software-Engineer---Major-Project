@@ -1,0 +1,9 @@
+flowchart TD
+  S([Start Release Cycle]) --> E[Extract 14k UI & 20k SKUs]
+  E --> T[Translate UI @ 1,500/day]
+  E --> MT[MT + Human Review @ 150/day]
+  T & MT --> G{Length & Layout OK?}
+  G -->|No| R[Rework] --> T
+  G -->|Yes| Rev{Reviewer Approves?}
+  Rev -->|No| R
+  Rev -->|Yes| P[Publish Language Pack] --> End([2-Week Release Gate])

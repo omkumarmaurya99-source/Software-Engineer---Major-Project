@@ -1,0 +1,9 @@
+stateDiagram-v2
+  [*] --> Pending
+  Pending --> InTranslation
+  InTranslation --> InReview
+  InReview --> Approved
+  InReview --> Rejected
+  Rejected --> InTranslation
+  Approved --> Published
+  Published --> [*]

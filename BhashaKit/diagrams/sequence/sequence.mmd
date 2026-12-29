@@ -1,0 +1,14 @@
+sequenceDiagram
+  actor Shopper
+  participant UI as StorefrontUI
+  participant R as FallbackResolver
+  participant P as LanguagePackStore
+  participant C as CheckoutService
+  Shopper->>UI: Select Language (ta)
+  UI->>P: loadLanguageMeta(ta)
+  P-->>UI: Tamil Script & Expansion
+  UI->>R: resolveKeys(uiKeys, ta)
+  R-->>UI: Tamil or Hindi/English Fallback
+  Shopper->>UI: Submit Checkout
+  UI->>C: placeOrder(cart, ta)
+  C-->>Shopper: Localized Order Confirmation

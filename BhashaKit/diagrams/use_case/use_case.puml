@@ -1,0 +1,31 @@
+@startuml
+left to right direction
+actor Shopper
+actor Translator
+actor "Localization Reviewer" as Reviewer
+actor "Release Manager" as Manager
+actor "MT Engine" as MT
+rectangle "BhashaKit Platform" {
+  usecase "UC-01: Switch 8 Languages" as UC1
+  usecase "UC-02: Browse & Search Catalog" as UC2
+  usecase "UC-03: Cart & Checkout" as UC3
+  usecase "UC-04: Translate 14,000 UI Strings" as UC4
+  usecase "UC-05: Post-Edit 20,000 Products" as UC5
+  usecase "UC-06: Review / Approve / Reject" as UC6
+  usecase "UC-07: Length & Layout Guard" as UC7
+  usecase "UC-08: Publish Language Pack" as UC8
+  usecase "UC-09: Monitor Checkout Parity" as UC9
+  usecase "UC-10: CPM Schedule & RMMM" as UC10
+}
+Shopper --> UC1
+Shopper --> UC2
+Shopper --> UC3
+Translator --> UC4
+MT --> UC5
+Reviewer --> UC5
+Reviewer --> UC6
+UC6 ..> UC7 : <<include>>
+Manager --> UC8
+Manager --> UC9
+Manager --> UC10
+@enduml
